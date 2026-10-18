@@ -4,10 +4,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Super Grill Express & Maria da Villa | Premium Gastronomia</title>
-    <!-- Meta tags de SEO -->
+    <title>Super Grill Express & Maria da Villa | Gastronomia Premium em Shoppings</title>
+    <!-- Meta tags de SEO & Performance -->
     <meta name="description"
-        content="Sabor, tradição e qualidade nos principais shopping centers de São Paulo. Conheça as especialidades do Super Grill Express e Maria da Villa.">
+        content="Super Grill Express e Maria da Villa: Carnes nobres grelhadas na brasa, refeições executivas e culinária italiana tradicional nos principais shoppings de São Paulo.">
+    <meta name="theme-color" content="#111111">
+    <link rel="canonical" href="https://super-grill-maria-da-villa.vercel.app">
+
+    <!-- Favicon SVG -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111111'/%3E%3Cpath d='M16 4C14 8 10 11 10 16a6 6 0 0 0 12 0c0-3-1-6-3-8-1 3-3 4-3 4s1-3 0-8z' fill='%23C8102E'/%3E%3Ccircle cx='16' cy='18' r='2' fill='%23FFD700'/%3E%3C/svg%3E">
+
+    <!-- Open Graph (Facebook / WhatsApp / LinkedIn) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://super-grill-maria-da-villa.vercel.app">
+    <meta property="og:title" content="Super Grill Express & Maria da Villa | Gastronomia Premium">
+    <meta property="og:description"
+        content="Grelhados especiais e gastronomia inspirada na tradição italiana nos principais shoppings de São Paulo. Conheça nossas 11 unidades e cardápio.">
+    <meta property="og:image"
+        content="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Super Grill Express & Maria da Villa">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Super Grill Express & Maria da Villa | Gastronomia Premium">
+    <meta name="twitter:description"
+        content="Grelhados especiais e gastronomia italiana nos principais shoppings de São Paulo.">
+    <meta name="twitter:image"
+        content="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -45,13 +71,13 @@
     <header
         class="fixed w-full z-50 bg-brandSecondary/90 backdrop-blur-md border-b border-white/10 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
+            <a href="#inicio" class="flex items-center space-x-3 group">
                 <span class="text-white font-bold tracking-wider text-base sm:text-lg uppercase">SUPER GRILL <span
                         class="text-brandPrimary">EXPRESS</span></span>
                 <span class="text-white/30 text-base font-light">&</span>
                 <span class="text-gray-300 font-bold tracking-wider text-base sm:text-lg uppercase">MARIA DA
                     VILLA</span>
-            </div>
+            </a>
 
             <!-- Desktop Nav -->
             <nav class="hidden md:flex space-x-8 text-sm uppercase tracking-wider font-medium">
@@ -65,7 +91,8 @@
             </nav>
 
             <!-- Mobile Menu Button -->
-            <button id="menu-btn" class="md:hidden text-white focus:outline-none" aria-label="Abrir Menu">
+            <button id="menu-btn" class="md:hidden text-white focus:outline-none p-2 rounded-sm"
+                aria-label="Abrir Menu de Navegação" aria-expanded="false" aria-controls="mobile-menu">
                 <i class="fa-solid fa-bars text-2xl"></i>
             </button>
         </div>
@@ -194,12 +221,20 @@
                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
                 </div>
                 <div class="space-y-4 p-4 md:p-8">
+                    <div class="flex items-center gap-3">
+                        <span
+                            class="inline-block px-3 py-1 bg-brandPrimary/10 text-brandPrimary font-semibold text-xs tracking-wider uppercase rounded-sm">Super
+                            Grill Express</span>
+                        <span class="text-xs text-gray-400 font-medium"><i class="fa-solid fa-fire mr-1 text-brandPrimary"></i>Grelhado na brasa</span>
+                    </div>
                     <h3 class="text-2xl md:text-3xl font-bold text-brandSecondary uppercase">Churrasco Executivo</h3>
                     <p class="text-gray-600 text-lg leading-relaxed">Carnes selecionadas acompanhadas por receitas
                         preparadas diariamente.</p>
-                    <span
-                        class="inline-block px-3 py-1 bg-brandPrimary/10 text-brandPrimary font-semibold text-xs tracking-wider uppercase rounded-sm">Super
-                        Grill Express</span>
+                    <button class="open-dish-modal text-xs font-bold uppercase tracking-wider text-brandPrimary hover:text-red-700 inline-flex items-center gap-2 pt-2 transition-colors cursor-pointer"
+                        data-dish-index="0" aria-label="Ver detalhes de Churrasco Executivo">
+                        <span>Ver Ficha Gastronômica</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
                 </div>
             </div>
 
@@ -211,12 +246,20 @@
                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
                 </div>
                 <div class="space-y-4 p-4 md:p-8">
+                    <div class="flex items-center gap-3">
+                        <span
+                            class="inline-block px-3 py-1 bg-brandPrimary/10 text-brandPrimary font-semibold text-xs tracking-wider uppercase rounded-sm">Super
+                            Grill Express</span>
+                        <span class="text-xs text-gray-400 font-medium"><i class="fa-solid fa-star mr-1 text-yellow-500"></i>Cortes Nobres</span>
+                    </div>
                     <h3 class="text-2xl md:text-3xl font-bold text-brandSecondary uppercase">Grill Premium</h3>
                     <p class="text-gray-600 text-lg leading-relaxed">Cortes especiais grelhados na hora com máxima
                         qualidade.</p>
-                    <span
-                        class="inline-block px-3 py-1 bg-brandPrimary/10 text-brandPrimary font-semibold text-xs tracking-wider uppercase rounded-sm">Super
-                        Grill Express</span>
+                    <button class="open-dish-modal text-xs font-bold uppercase tracking-wider text-brandPrimary hover:text-red-700 inline-flex items-center gap-2 pt-2 transition-colors cursor-pointer"
+                        data-dish-index="1" aria-label="Ver detalhes de Grill Premium">
+                        <span>Ver Ficha Gastronômica</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
                 </div>
             </div>
 
@@ -228,12 +271,20 @@
                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
                 </div>
                 <div class="space-y-4 p-4 md:p-8">
+                    <div class="flex items-center gap-3">
+                        <span
+                            class="inline-block px-3 py-1 bg-brandPrimary/10 text-brandPrimary font-semibold text-xs tracking-wider uppercase rounded-sm">Super
+                            Grill Express</span>
+                        <span class="text-xs text-gray-400 font-medium"><i class="fa-solid fa-heart mr-1 text-red-500"></i>Favorito</span>
+                    </div>
                     <h3 class="text-2xl md:text-3xl font-bold text-brandSecondary uppercase">Parmegiana Especial</h3>
                     <p class="text-gray-600 text-lg leading-relaxed">Receita exclusiva com sabor marcante e ingredientes
                         selecionados.</p>
-                    <span
-                        class="inline-block px-3 py-1 bg-brandPrimary/10 text-brandPrimary font-semibold text-xs tracking-wider uppercase rounded-sm">Super
-                        Grill Express</span>
+                    <button class="open-dish-modal text-xs font-bold uppercase tracking-wider text-brandPrimary hover:text-red-700 inline-flex items-center gap-2 pt-2 transition-colors cursor-pointer"
+                        data-dish-index="2" aria-label="Ver detalhes de Parmegiana Especial">
+                        <span>Ver Ficha Gastronômica</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
                 </div>
             </div>
 
@@ -245,12 +296,20 @@
                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
                 </div>
                 <div class="space-y-4 p-4 md:p-8">
+                    <div class="flex items-center gap-3">
+                        <span
+                            class="inline-block px-3 py-1 bg-brandSecondary/20 text-brandSecondary font-semibold text-xs tracking-wider uppercase rounded-sm">Maria
+                            da Villa</span>
+                        <span class="text-xs text-gray-400 font-medium"><i class="fa-solid fa-utensils mr-1 text-brandSecondary"></i>Receita Italiana</span>
+                    </div>
                     <h3 class="text-2xl md:text-3xl font-bold text-brandSecondary uppercase">Massas Maria da Villa</h3>
                     <p class="text-gray-600 text-lg leading-relaxed">Massas inspiradas na tradição italiana com molhos
                         artesanais.</p>
-                    <span
-                        class="inline-block px-3 py-1 bg-brandSecondary/20 text-brandSecondary font-semibold text-xs tracking-wider uppercase rounded-sm">Maria
-                        da Villa</span>
+                    <button class="open-dish-modal text-xs font-bold uppercase tracking-wider text-brandPrimary hover:text-red-700 inline-flex items-center gap-2 pt-2 transition-colors cursor-pointer"
+                        data-dish-index="3" aria-label="Ver detalhes de Massas Maria da Villa">
+                        <span>Ver Ficha Gastronômica</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
                 </div>
             </div>
 
@@ -262,12 +321,20 @@
                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
                 </div>
                 <div class="space-y-4 p-4 md:p-8">
+                    <div class="flex items-center gap-3">
+                        <span
+                            class="inline-block px-3 py-1 bg-brandSecondary/10 text-brandSecondary font-semibold text-xs tracking-wider uppercase rounded-sm">Marcas
+                            Parceiras</span>
+                        <span class="text-xs text-gray-400 font-medium"><i class="fa-solid fa-candy-cane mr-1 text-pink-500"></i>Doces Especiais</span>
+                    </div>
                     <h3 class="text-2xl md:text-3xl font-bold text-brandSecondary uppercase">Sobremesas Artesanais</h3>
                     <p class="text-gray-600 text-lg leading-relaxed">Finalização perfeita para uma experiência
                         gastronômica completa.</p>
-                    <span
-                        class="inline-block px-3 py-1 bg-brandSecondary/10 text-brandSecondary font-semibold text-xs tracking-wider uppercase rounded-sm">Marcas
-                        Parceiras</span>
+                    <button class="open-dish-modal text-xs font-bold uppercase tracking-wider text-brandPrimary hover:text-red-700 inline-flex items-center gap-2 pt-2 transition-colors cursor-pointer"
+                        data-dish-index="4" aria-label="Ver detalhes de Sobremesas Artesanais">
+                        <span>Ver Ficha Gastronômica</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
                 </div>
             </div>
         </div>
@@ -310,93 +377,56 @@
         </div>
     </section>
 
-    <!-- SEÇÃO ONDE ESTAMOS -->
-    <section id="unidades" class="py-24 bg-white reveal">
+    <!-- SEÇÃO ONDE ESTAMOS (EXPLORADOR DINÂMICO) -->
+    <section id="unidades" class="py-24 bg-gray-50 reveal">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-16">
+            <div class="text-center max-w-2xl mx-auto mb-12">
                 <div class="flex justify-center items-center space-x-4 mb-2">
                     <span class="h-1 w-12 bg-brandPrimary"></span>
-                    <span class="text-xs uppercase tracking-widest text-brandPrimary font-bold">Nossas Lojas</span>
+                    <span class="text-xs uppercase tracking-widest text-brandPrimary font-bold">11 Shoppings em SP & Grande SP</span>
                     <span class="h-1 w-12 bg-brandPrimary"></span>
                 </div>
                 <h2 class="text-3xl sm:text-4xl font-bold text-brandSecondary uppercase">Onde Estamos</h2>
+                <p class="text-gray-600 text-sm sm:text-base mt-3">Encontre o restaurante mais próximo de você e trace sua rota em tempo real.</p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                <!-- Unidades Super Grill -->
-                <div class="space-y-6">
-                    <h3
-                        class="text-xl font-bold text-brandSecondary uppercase border-b-2 border-brandPrimary pb-3 tracking-wide">
-                        Super Grill Express
-                    </h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div
-                            class="p-4 bg-brandLight hover:bg-brandSecondary hover:text-white transition-all duration-300 rounded-sm flex items-center space-x-3 group border-l-2 border-brandPrimary">
-                            <i class="fa-solid fa-location-dot text-brandPrimary group-hover:text-white"></i>
-                            <span class="font-medium text-sm tracking-wide">Shopping Pátio Paulista</span>
-                        </div>
-                        <div
-                            class="p-4 bg-brandLight hover:bg-brandSecondary hover:text-white transition-all duration-300 rounded-sm flex items-center space-x-3 group border-l-2 border-brandPrimary">
-                            <i class="fa-solid fa-location-dot text-brandPrimary group-hover:text-white"></i>
-                            <span class="font-medium text-sm tracking-wide">Mooca Plaza Shopping</span>
-                        </div>
-                        <div
-                            class="p-4 bg-brandLight hover:bg-brandSecondary hover:text-white transition-all duration-300 rounded-sm flex items-center space-x-3 group border-l-2 border-brandPrimary">
-                            <i class="fa-solid fa-location-dot text-brandPrimary group-hover:text-white"></i>
-                            <span class="font-medium text-sm tracking-wide">Shopping Cidade São Paulo</span>
-                        </div>
-                        <div
-                            class="p-4 bg-brandLight hover:bg-brandSecondary hover:text-white transition-all duration-300 rounded-sm flex items-center space-x-3 group border-l-2 border-brandPrimary">
-                            <i class="fa-solid fa-location-dot text-brandPrimary group-hover:text-white"></i>
-                            <span class="font-medium text-sm tracking-wide">Santana Parque Shopping</span>
-                        </div>
-                        <div
-                            class="p-4 bg-brandLight hover:bg-brandSecondary hover:text-white transition-all duration-300 rounded-sm flex items-center space-x-3 group border-l-2 border-brandPrimary">
-                            <i class="fa-solid fa-location-dot text-brandPrimary group-hover:text-white"></i>
-                            <span class="font-medium text-sm tracking-wide">Shopping Grand Plaza</span>
-                        </div>
-                        <div
-                            class="p-4 bg-brandLight hover:bg-brandSecondary hover:text-white transition-all duration-300 rounded-sm flex items-center space-x-3 group border-l-2 border-brandPrimary">
-                            <i class="fa-solid fa-location-dot text-brandPrimary group-hover:text-white"></i>
-                            <span class="font-medium text-sm tracking-wide">Shopping Internacional (Guarulhos)</span>
-                        </div>
-                        <div
-                            class="p-4 bg-brandLight hover:bg-brandSecondary hover:text-white transition-all duration-300 rounded-sm flex items-center space-x-3 group border-l-2 border-brandPrimary col-span-1 sm:col-span-2">
-                            <i class="fa-solid fa-location-dot text-brandPrimary group-hover:text-white"></i>
-                            <span class="font-medium text-sm tracking-wide">Morumbi Shopping</span>
-                        </div>
+            <!-- Painel de Filtros e Busca -->
+            <div class="max-w-3xl mx-auto mb-10 space-y-4">
+                <!-- Barra de Busca -->
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400">
+                        <i class="fa-solid fa-magnifying-glass"></i>
                     </div>
+                    <input type="text" id="unit-search-input"
+                        placeholder="Buscar por shopping, bairro (ex: Paulista, Mooca, Itaquera)..."
+                        class="w-full pl-11 pr-4 py-3.5 bg-white border border-gray-200 rounded-sm text-sm focus:outline-none focus:border-brandPrimary focus:ring-1 focus:ring-brandPrimary shadow-sm transition-all">
                 </div>
 
-                <!-- Unidades Maria da Villa -->
-                <div class="space-y-6">
-                    <h3
-                        class="text-xl font-bold text-brandSecondary uppercase border-b-2 border-brandSecondary pb-3 tracking-wide">
-                        Maria da Villa
-                    </h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div
-                            class="p-4 bg-brandLight hover:bg-brandSecondary hover:text-white transition-all duration-300 rounded-sm flex items-center space-x-3 group border-l-2 border-brandSecondary">
-                            <i class="fa-solid fa-location-dot text-brandSecondary group-hover:text-white"></i>
-                            <span class="font-medium text-sm tracking-wide">Shopping Aricanduva</span>
-                        </div>
-                        <div
-                            class="p-4 bg-brandLight hover:bg-brandSecondary hover:text-white transition-all duration-300 rounded-sm flex items-center space-x-3 group border-l-2 border-brandSecondary">
-                            <i class="fa-solid fa-location-dot text-brandSecondary group-hover:text-white"></i>
-                            <span class="font-medium text-sm tracking-wide">Shopping Interlagos</span>
-                        </div>
-                        <div
-                            class="p-4 bg-brandLight hover:bg-brandSecondary hover:text-white transition-all duration-300 rounded-sm flex items-center space-x-3 group border-l-2 border-brandSecondary">
-                            <i class="fa-solid fa-location-dot text-brandSecondary group-hover:text-white"></i>
-                            <span class="font-medium text-sm tracking-wide">Shopping Metrô Itaquera</span>
-                        </div>
-                        <div
-                            class="p-4 bg-brandLight hover:bg-brandSecondary hover:text-white transition-all duration-300 rounded-sm flex items-center space-x-3 group border-l-2 border-brandSecondary">
-                            <i class="fa-solid fa-location-dot text-brandSecondary group-hover:text-white"></i>
-                            <span class="font-medium text-sm tracking-wide">Shopping Eldorado</span>
-                        </div>
+                <!-- Filtros por Marca e Contador -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtro de unidades por marca">
+                        <button type="button" class="unit-filter-btn px-4 py-2 text-xs uppercase font-bold tracking-wider rounded-sm transition-all bg-brandSecondary text-white"
+                            data-brand="all">
+                            Todas as Lojas (11)
+                        </button>
+                        <button type="button" class="unit-filter-btn px-4 py-2 text-xs uppercase font-bold tracking-wider rounded-sm transition-all bg-gray-100 text-gray-700 hover:bg-gray-200"
+                            data-brand="super-grill">
+                            Super Grill (7)
+                        </button>
+                        <button type="button" class="unit-filter-btn px-4 py-2 text-xs uppercase font-bold tracking-wider rounded-sm transition-all bg-gray-100 text-gray-700 hover:bg-gray-200"
+                            data-brand="maria-da-villa">
+                            Maria da Villa (4)
+                        </button>
                     </div>
+                    <span id="units-count" class="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                        11 unidades
+                    </span>
                 </div>
+            </div>
+
+            <!-- Grid de Unidades Renderizado via JS -->
+            <div id="unidades-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-live="polite">
+                <!-- Preenchido dinamicamente via script.js -->
             </div>
         </div>
     </section>
@@ -568,6 +598,75 @@
         aria-label="Fale Conosco no WhatsApp">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
+
+    <!-- MODAL DE FICHA GASTRONÔMICA -->
+    <div id="dish-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+        role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-dish-title">
+        <div class="modal-content bg-white w-full max-w-2xl rounded-sm shadow-2xl overflow-hidden relative text-brandSecondary border border-gray-200">
+            <!-- Botão Fechar -->
+            <button id="close-dish-modal"
+                class="absolute top-4 right-4 z-20 w-10 h-10 bg-black/50 hover:bg-brandPrimary text-white rounded-full flex items-center justify-center transition-colors"
+                aria-label="Fechar Modal">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <!-- Foto do Prato -->
+            <div class="relative h-56 sm:h-72 w-full bg-gray-900 overflow-hidden">
+                <img id="modal-dish-img" src="" alt="Prato" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between">
+                    <span id="modal-dish-brand" class="text-xs uppercase font-bold tracking-wider px-3 py-1 rounded-sm bg-brandPrimary text-white">
+                        Super Grill Express
+                    </span>
+                </div>
+            </div>
+
+            <!-- Detalhes do Prato -->
+            <div class="p-6 sm:p-8 space-y-5">
+                <div>
+                    <h3 id="modal-dish-title" class="text-2xl sm:text-3xl font-bold uppercase text-brandSecondary">
+                        Título do Prato
+                    </h3>
+                    <p id="modal-dish-desc" class="text-gray-600 text-sm sm:text-base mt-2 leading-relaxed">
+                        Descrição culinária completa.
+                    </p>
+                </div>
+
+                <!-- Tags / Diferenciais -->
+                <div id="modal-dish-tags" class="flex flex-wrap gap-2 pt-1">
+                    <!-- Gerado dinamicamente -->
+                </div>
+
+                <!-- Métricas Gastronômicas -->
+                <div class="grid grid-cols-2 gap-4 py-4 border-y border-gray-100 text-center">
+                    <div>
+                        <span class="block text-xs uppercase tracking-wider text-gray-400 font-medium">Tempo Médio</span>
+                        <span id="modal-dish-time" class="text-sm font-bold text-brandSecondary">10 a 15 min</span>
+                    </div>
+                    <div>
+                        <span class="block text-xs uppercase tracking-wider text-gray-400 font-medium">Calorias Aprox.</span>
+                        <span id="modal-dish-calories" class="text-sm font-bold text-brandSecondary">780 kcal</span>
+                    </div>
+                </div>
+
+                <!-- Ações do Modal -->
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <a id="modal-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+                        class="flex-1 py-3 px-6 bg-brandPrimary hover:bg-red-700 text-white font-bold text-xs uppercase tracking-widest text-center rounded-sm transition-colors flex items-center justify-center gap-2 shadow-md">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Pedir / Consultar Disponibilidade</span>
+                    </a>
+                    <button type="button" onclick="closeDishModal()"
+                        class="py-3 px-6 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold text-xs uppercase tracking-widest rounded-sm transition-colors">
+                        Fechar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Container Flutuante para Toasts -->
+    <div id="toast-container" aria-live="assertive"></div>
 
     <!-- Lógica JavaScript -->
     <script src="js/script.js"></script>

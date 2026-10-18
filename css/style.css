@@ -48,108 +48,101 @@
     transform: translateY(0);
 }
 
-/* ==========================================
-   ESTILOS PARA DISPOSITIVOS MÓVEIS (Mobile)
-   ========================================== */
-@media screen and (max-width: 768px) {
+/* --- Toast Notifications --- */
+#toast-container {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    pointer-events: none;
+}
 
-    /* Configuração Geral de Containers */
-    .container {
-        padding-left: 20px;
-        padding-right: 20px;
-    }
+.toast {
+    pointer-events: auto;
+    min-width: 300px;
+    max-width: 420px;
+    background: #111111;
+    color: #ffffff;
+    border-left: 4px solid #C8102E;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    padding: 16px 20px;
+    border-radius: 4px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    animation: toast-slide-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
 
-    /* Menu de Navegação Responsivo */
-    .nav-menu {
-        position: fixed;
-        left: -100%;
-        /* Esconde o menu para fora da tela */
-        top: 70px;
-        /* Altura do seu header */
-        flex-direction: column;
-        background-color: rgba(10, 10, 10, 0.95);
-        /* Ajuste a cor de fundo do seu tema */
-        backdrop-filter: blur(10px);
-        width: 100%;
-        height: calc(100vh - 70px);
-        text-align: center;
-        transition: 0.3s ease-in-out;
-        box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
-        justify-content: flex-start;
-        padding-top: 50px;
-        gap: 30px;
-    }
+.toast.toast-success {
+    border-left-color: #10B981;
+}
 
-    /* Classe que o JavaScript vai ativar */
-    .nav-menu.active {
-        left: 0;
-    }
+.toast.toast-exit {
+    opacity: 0;
+    transform: translateY(20px);
+}
 
-    /* Exibir o botão hambúrguer */
-    .hamburger {
-        display: block;
-        cursor: pointer;
-        background: none;
-        border: none;
-    }
-
-    /* Animação do botão Hambúrguer se transformando em "X" */
-    .hamburger.active .bar:nth-child(2) {
+@keyframes toast-slide-in {
+    from {
         opacity: 0;
+        transform: translateY(20px);
     }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
-    .hamburger.active .bar:nth-child(1) {
-        transform: translateY(8px) rotate(45deg);
-    }
+/* --- Modal Transitions --- */
+.modal-backdrop {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
 
-    .hamburger.active .bar:nth-child(3) {
-        transform: translateY(-8px) rotate(-45deg);
-    }
+.modal-backdrop.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
 
-    /* Hero Section (Início) */
-    .hero-grid {
-        display: flex;
-        flex-direction: column-reverse;
-        /* Imagem fica no topo e texto embaixo */
-        text-align: center;
-        gap: 40px;
-    }
+.modal-content {
+    transform: scale(0.95) translateY(10px);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
 
-    .hero-title {
-        font-size: 2.5rem;
-        /* Diminui o texto para não quebrar feio */
-    }
+.modal-backdrop.active .modal-content {
+    transform: scale(1) translateY(0);
+}
 
-    .hero-buttons {
-        justify-content: center;
-    }
+/* --- Smooth Custom Scrollbar --- */
+::-webkit-scrollbar {
+    width: 8px;
+}
 
-    /* Seção Sobre Mim */
-    .about-grid {
-        display: flex;
-        flex-direction: column;
-        gap: 30px;
-    }
+::-webkit-scrollbar-track {
+    background: #111111;
+}
 
-    /* Boxes de Info (Experiência, Educação, etc) */
-    .about-info-boxes {
-        display: grid;
-        grid-template-columns: 1fr;
-        /* Um card por linha no mobile */
-        gap: 20px;
-    }
+::-webkit-scrollbar-thumb {
+    background: #C8102E;
+    border-radius: 4px;
+}
 
-    /* Seção de Habilidades (Skills) */
-    .skills-grid {
-        grid-template-columns: 1fr;
-        /* Um card de skill por linha */
-        gap: 20px;
-    }
+::-webkit-scrollbar-thumb:hover {
+    background: #a00d24;
+}
 
-    /* Grade de Contato */
-    .contact-grid {
-        display: flex;
-        flex-direction: column;
-        gap: 40px;
-    }
+/* --- Accessible Focus Outline --- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #C8102E;
+    outline-offset: 2px;
 }
